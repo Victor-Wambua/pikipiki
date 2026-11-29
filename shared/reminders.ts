@@ -23,3 +23,26 @@ export const DEFAULT_REMINDER: Record<ReminderKind, string> = {
 export function renderReminder(template: string, values: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (m, k: string) => values[k] ?? m);
 }
+
+const FIELD = /\{(\w+)\}/g;
+const ALLOWED_FIELDS = [
+  'name',
+  'amount',
+  'bike',
+  'contract',
+  'due',
+  'days',
+  'daysToOwn',
+  'paper',
+] as const;
+
+/** A wording is checked when it is saved, so a typo in a field name cannot produce "{amout}" in a draft. */
+export function validateReminder(text: string): string | null {
+  const t = text.trim();
+  if (t.length < 20) return 'Write at least a sentence.';
+  if (t.length > 320) return 'Keep it under 320 characters so it fits one or two messages.';
+  for (const m of t.matchAll(FIELD))
+    if (!(ALLOWED_FIELDS as readonly string[]).includes(m[1] as string))
+      return `{${m[1]}} is not a field. Use ${ALLOWED_FIELDS.map((f) => `{${f}}`).join(', ')}.`;
+  return null;
+}

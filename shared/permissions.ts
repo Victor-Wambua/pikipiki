@@ -25,13 +25,14 @@ export const PERMISSIONS = {
   'default.approve': ['manager'],
   'fee.waive': ['manager'],
   'bike.swap': ['manager'],
+  'contract.cancel': ['manager'],
+  'reminder.edit': ['manager'],
   'exception.view': ['agent', 'manager', 'auditor'],
   'exception.resolve': ['manager'],
   'reminder.view': ['agent', 'manager', 'auditor'],
   'audit.view': ['manager', 'auditor'],
   'clock.set': ['manager'],
   'day.run': ['manager'],
-  'users.manage': ['manager'],
   'rider.self': ['rider'],
 } as const satisfies Record<string, readonly Role[]>;
 

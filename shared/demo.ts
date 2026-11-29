@@ -13,6 +13,11 @@ export const DEMO_ACCOUNTS = [
     note: 'His own contract: days to own, pay by prompt, report a garage week',
   },
   {
+    username: 'amos',
+    label: 'Rider (Amos)',
+    note: 'No contract yet: the agent makes one in the guided path, then Amos pays',
+  },
+  {
     username: 'mercy',
     label: 'Manager (Mercy)',
     note: 'Set-up, dashboard, approvals, default decisions, demo clock',
@@ -24,3 +29,8 @@ export const DEMO_ACCOUNTS = [
   },
   { username: 'faith', label: 'Auditor (Faith)', note: 'Read only: dashboard, contracts, records' },
 ] as const;
+
+/** Demo riders' phone numbers, shown only in the demo so a visitor can act as the rider who confirms a contract. */
+export const DEMO_RIDER_PHONES: Record<string, string> = {
+  'Amos Demo': '0700 000 102',
+};

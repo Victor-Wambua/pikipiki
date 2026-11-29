@@ -101,7 +101,6 @@ describe('default stages', () => {
     const facts = {
       riderName: 'Juma Demo',
       contractCode: 'K0001',
-      bikeModel: 'x',
       bikeLabel: 'Roadster 150',
       outstandingKes: 'KES 4,000',
       daysLate: 35,
