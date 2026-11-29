@@ -4,7 +4,7 @@ import { formatDate, formatDateTime } from '../../../shared/time.ts';
 import { api } from '../lib/api.ts';
 import { dataTable, empty, money, pageHead, status } from '../lib/components.ts';
 import { h } from '../lib/dom.ts';
-import { formatKes } from '../lib/format.ts';
+import { formatKes, plural } from '../lib/format.ts';
 import type { RenderResult } from '../lib/router.ts';
 import { S } from '../strings.ts';
 
@@ -136,7 +136,7 @@ export async function callsPage(): Promise<RenderResult> {
             cell: (r) =>
               status(
                 r.daysLate > 30 ? 'bad' : r.daysLate > 7 ? 'warn' : 'info',
-                `${r.daysLate} days`,
+                plural(r.daysLate, 'day'),
               ),
           },
           { label: C.overdue, num: true, cell: (r) => money(r.overdueKes) },

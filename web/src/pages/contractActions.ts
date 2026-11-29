@@ -6,6 +6,7 @@ import { api, ApiError } from '../lib/api.ts';
 import { announce, toast } from '../lib/announce.ts';
 import { buildForm, openDialog } from '../lib/components.ts';
 import { h } from '../lib/dom.ts';
+import { plural } from '../lib/format.ts';
 import { S } from '../strings.ts';
 
 const A = S.actions;
@@ -216,7 +217,7 @@ export function rescheduleDialog(d: ContractDetail, onDone: Done): void {
           min: left,
           max: Math.min(left * 2, 730),
           value: Math.min(left + Math.ceil(left / 4), left * 2),
-          hint: `Now ${left} payments are left.`,
+          hint: `Now ${plural(left, 'payment')} ${left === 1 ? 'is' : 'are'} left.`,
         },
         { name: 'note', label: S.common.note, kind: 'textarea', maxlength: 300 },
       ],

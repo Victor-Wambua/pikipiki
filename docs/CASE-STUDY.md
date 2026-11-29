@@ -58,7 +58,7 @@ call with no record of who decided what. The rider loses days and trust; the fin
 
 All figures are lab figures on the builder's Mac, not field data. Evidence is under `docs/evidence/`.
 
-- 164 tests on `node:sqlite` and on `sql.js`; coverage 97.0 percent lines and 90.9 percent branches over `shared/` and `server/`.
+- 167 tests on `node:sqlite` and on `sql.js`; coverage 97.0 percent lines and 90.9 percent branches over `shared/` and `server/`.
 - End-to-end flows pass in Chromium, Firefox and WebKit; layout at nine widths in light and dark with no horizontal scroll and no
   split figure; axe found no violation of any impact across 80 runs (20 views, two widths, two themes).
 - Landing first load 43.5 KB gzipped, shell JavaScript 36.8 KB; Lighthouse (mobile profile) 100 / 100 / 100 / 100; LCP 0.63 s,

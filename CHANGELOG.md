@@ -5,6 +5,11 @@ and the project uses [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Fixed
+
+- Receipt links in the payment list are at least 48 px tall on a phone.
+- Every count sentence uses the singular where it should ("1 contract", "1 receipt", "1 day"), through one `plural` helper, with a test.
+
 ## [0.1.0] - 2026-11-30
 
 First release: a working demo and the server code behind it.

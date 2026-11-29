@@ -242,7 +242,7 @@ function paymentsTable(rows: ContractDetail['paymentList'], none: boolean): HTML
       {
         label: C.receipt,
         rowHeader: true,
-        cell: (p) => h('a', { href: `#/receipt/${p.id}` }, p.receiptNo),
+        cell: (p) => h('a', { class: 'row-link', href: `#/receipt/${p.id}` }, p.receiptNo),
       },
       { label: 'When', cell: (p) => h('span', { class: 'nowrap' }, formatDateTime(p.at)) },
       { label: 'How', cell: (p) => (p.isTest ? 'Sandbox test' : C.method[p.method]) },

@@ -1404,3 +1404,15 @@ th a {
 .btn--block {
   min-height: 3rem;
 }
+
+/* A link that is the row's main action is a full 48 px target on a phone: the height is fixed in CSS, so nothing shifts. */
+.row-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+}
+@media (min-width: 64.01rem) {
+  .row-link {
+    min-height: 2rem;
+  }
+}

@@ -126,3 +126,18 @@ test('turning the phone to landscape keeps what was typed in the pay form', asyn
   await page.getByLabel('M-Pesa phone number').focus();
   await expect(page.getByLabel('M-Pesa phone number')).toBeInViewport();
 });
+
+test('the receipt links in the rider payment list are 48 px targets at 360 px', async ({
+  page,
+}) => {
+  await freshDemo(page);
+  await page.setViewportSize({ width: 360, height: 740 });
+  await signInAs(page, 'juma');
+  const links = page.locator('a.row-link');
+  await expect(links.first()).toBeVisible();
+  const heights = await links.evaluateAll((els) =>
+    els.map((e) => e.getBoundingClientRect().height),
+  );
+  expect(heights.length).toBeGreaterThanOrEqual(5);
+  expect(Math.min(...heights)).toBeGreaterThanOrEqual(48);
+});

@@ -1,5 +1,6 @@
 import { reviewAdvice } from '../../shared/gateway.ts';
 import { formatKes } from '../../shared/money.ts';
+import { plural } from '../../shared/plural.ts';
 import { collectionRate, percentOf, summariseRisk, type RiskSummary } from '../../shared/risk.ts';
 import { expectedFinish, daysToOwn } from '../../shared/schedule.ts';
 import {
@@ -550,13 +551,13 @@ export function weeklySummary(ctx: Ctx): { title: string; lines: string[] } {
     title: `Week to ${o.today}`,
     lines: [
       `Contracts: ${o.contracts.active} active, ${o.contracts.completed} completed, ${o.contracts.defaulted} treated as defaulted.`,
-      `Collected: ${formatKes(o.collected.todayKes)} today, ${formatKes(o.collected.weekKes)} this week, ${formatKes(o.collected.monthKes)} this month. Desk-recorded cash this week: ${formatKes(o.deskCash.weekKes)} in ${o.deskCash.count} receipts, to check against the bank.`,
-      `Collection against schedule over the last ${o.schedule.windowDays} days: ${o.schedule.ratePercent}% (${formatKes(o.schedule.paidKes)} of ${formatKes(o.schedule.dueKes)}).`,
-      `Portfolio at risk: ${formatKes(o.risk.atRiskKes)} of ${formatKes(o.risk.totalOutstandingKes)} outstanding (${o.risk.atRiskPercent}%). 1 to 7 days late: ${b['1-7'].contracts} contracts. 8 to 30: ${b['8-30'].contracts}. Over 30: ${b['30+'].contracts}.`,
+      `Collected: ${formatKes(o.collected.todayKes)} today, ${formatKes(o.collected.weekKes)} this week, ${formatKes(o.collected.monthKes)} this month. Desk-recorded cash this week: ${formatKes(o.deskCash.weekKes)} in ${plural(o.deskCash.count, 'receipt')}, to check against the bank.`,
+      `Collection against schedule over the last ${plural(o.schedule.windowDays, 'day')}: ${o.schedule.ratePercent}% (${formatKes(o.schedule.paidKes)} of ${formatKes(o.schedule.dueKes)}).`,
+      `Portfolio at risk: ${formatKes(o.risk.atRiskKes)} of ${formatKes(o.risk.totalOutstandingKes)} outstanding (${o.risk.atRiskPercent}%). 1 to 7 days late: ${plural(b['1-7'].contracts, 'contract')}. 8 to 30: ${b['8-30'].contracts}. Over 30: ${b['30+'].contracts}.`,
       `Finance charges collected against due to date: ${formatKes(o.yield.chargeCollectedKes)} of ${formatKes(o.yield.chargeDueKes)}.`,
-      `Off-days used this month: ${o.offDays.usedThisMonth} on ${o.offDays.contracts} contracts.`,
+      `Off-days used this month: ${plural(o.offDays.usedThisMonth, 'off-day')} on ${plural(o.offDays.contracts, 'contract')}.`,
       `Papers: ${o.papers.lapsed} lapsed, ${o.papers.expiring} expiring within 30 days, ${o.papers.missing} with no date recorded.`,
-      `Waiting for a person: ${o.exceptionsOpen} exceptions, ${o.requestsPending} requests, ${o.cases.open} default cases (${o.cases.waitingSecondPerson} waiting for a second person).`,
+      `Waiting for a person: ${plural(o.exceptionsOpen, 'exception')}, ${plural(o.requestsPending, 'request')}, ${plural(o.cases.open, 'default case')} (${o.cases.waitingSecondPerson} waiting for a second person).`,
     ],
   };
 }

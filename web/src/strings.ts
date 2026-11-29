@@ -1,5 +1,6 @@
 import type { Role } from '../../shared/permissions.ts';
 import type { SlotState } from '../../server/domain/reports.ts';
+import { plural } from '../../shared/plural.ts';
 
 /**
  * All the words the page uses, in one module, so a Kiswahili version can be added by translating this file. Numbers,
@@ -158,7 +159,7 @@ export const S = {
     balanceHint: 'Everything still to pay, including late fees.',
     dueNow: 'To be up to date',
     upToDate: 'Up to date',
-    behind: (days: number) => `${days} ${days === 1 ? 'day' : 'days'} behind`,
+    behind: (days: number) => `${plural(days, 'day')} behind`,
     nextPayment: 'Next payment',
     nextNone: 'Nothing left to pay',
     paymentsLeft: 'Payments left',
@@ -258,7 +259,7 @@ export const S = {
     offReason: 'Reason',
     reasons: { garage: 'Bike in the garage', sick: 'Sick', family: 'Family', other: 'Other' },
     offPreview: (days: number, allowed: number, used: number) =>
-      `${days} paying ${days === 1 ? 'day' : 'days'} would move. This month ${used} of ${allowed} off-days are used.`,
+      `${days} paying ${days === 1 ? 'day' : 'days'} would move. This month ${used} of ${allowed} ${allowed === 1 ? 'off-day is' : 'off-days are'} used.`,
     offOver: 'This passes the monthly allowance, so only a manager can approve it.',
     offNothing: 'No payment is due on those days, so nothing needs to move.',
     offSent: 'Sent. An agent will decide it. Nothing changes until then.',
@@ -327,7 +328,7 @@ export const S = {
     upToDate: (amount: string) => `Up to date ${amount}`,
     everything: (amount: string) => `Everything ${amount}`,
     after: (days: number, balance: string) =>
-      `After this payment: ${days} days to own, balance ${balance}.`,
+      `After this payment: ${plural(days, 'day')} to own, balance ${balance}.`,
     afterOwned: (balance: string) => `After this payment the bike is paid for, balance ${balance}.`,
     afterCredit: (credit: string) => `${credit} is more than is owed and would be held as credit.`,
     split: (bike: string, charge: string, fees: string) =>
@@ -415,7 +416,7 @@ export const S = {
     papers: 'Papers',
     none: 'No contract matches.',
     noneHint: 'Clear the search or choose another status.',
-    daysLate: (n: number) => (n === 0 ? 'On time' : `${n} ${n === 1 ? 'day' : 'days'}`),
+    daysLate: (n: number) => (n === 0 ? 'On time' : plural(n, 'day')),
   },
   calls: {
     title: 'Call list',
@@ -464,7 +465,8 @@ export const S = {
     rider: 'Rider',
     none: 'No date recorded',
     state: { valid: 'Valid', expiring: 'Expiring', lapsed: 'Lapsed', missing: 'No date' },
-    daysLeft: (n: number) => (n < 0 ? `${-n} days ago` : n === 0 ? 'today' : `in ${n} days`),
+    daysLeft: (n: number) =>
+      n < 0 ? `${plural(-n, 'day')} ago` : n === 0 ? 'today' : `in ${plural(n, 'day')}`,
     record: 'Record a date',
     flagged: 'A lapsed insurance date opens an item in “To decide” until a new date is recorded.',
   },
@@ -549,7 +551,7 @@ export const S = {
     collectedToday: 'Collected today',
     collectedWeek: 'Collected this week',
     collectedMonth: 'Collected this month',
-    scheduleRate: (days: number) => `Collection against schedule, last ${days} days`,
+    scheduleRate: (days: number) => `Collection against schedule, last ${plural(days, 'day')}`,
     scheduleRateHint: (paid: string, due: string) => `${paid} paid of ${due} due.`,
     yield: 'Finance charges collected against due',
     yieldHint: (collected: string, due: string) => `${collected} of ${due}.`,
@@ -557,16 +559,15 @@ export const S = {
     atRiskHint: (kes: string, total: string) => `${kes} of ${total} outstanding.`,
     ridersAtRisk: 'Riders at risk (8 days late or more)',
     offDays: 'Off-days used this month',
-    offDaysHint: (contracts: number) =>
-      `On ${contracts} ${contracts === 1 ? 'contract' : 'contracts'}.`,
+    offDaysHint: (contracts: number) => `On ${plural(contracts, 'contract')}.`,
     papers: 'Papers',
     papersHint: (lapsed: number, expiring: number, missing: number) =>
       `${lapsed} lapsed, ${expiring} expiring, ${missing} with no date.`,
     deskCash: 'Desk-recorded cash this week',
-    deskCashHint: (n: number) => `${n} receipts. Check them against the bank.`,
+    deskCashHint: (n: number) => `${plural(n, 'receipt')}. Check them against the bank.`,
     exceptions: 'Waiting for a person',
     exceptionsHint: (ex: number, req: number, cases: number) =>
-      `${ex} to decide, ${req} ${req === 1 ? 'request' : 'requests'}, ${cases} default ${cases === 1 ? 'case' : 'cases'}.`,
+      `${ex} to decide, ${plural(req, 'request')}, ${plural(cases, 'default case')}.`,
     waitingSecond: (n: number) => `${n} waiting for a second person.`,
     buckets: 'Portfolio at risk by days late',
     bucketCaption: 'Portfolio at risk by days late',
