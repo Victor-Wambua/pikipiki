@@ -71,11 +71,11 @@ const PAIRS = [
   ['rule-strong', 'bg', 3, 'Input and button borders on the page'],
   ['rule-strong', 'surface', 3, 'Input and button borders on cards'],
   ['accent', 'surface', 3, 'Accent as a UI indicator (active tab, nav marker)'],
-  ['ok', 'surface', 4.5, 'Paid state text on a stall row'],
-  ['info', 'surface', 4.5, 'Waiting state text on a stall row'],
+  ['ok', 'surface', 4.5, 'Paid state text on a day row'],
+  ['info', 'surface', 4.5, 'Waiting state text on a day row'],
   ['warn', 'surface', 4.5, 'Held and warning text on cards'],
-  ['ink-2', 'surface', 7, 'Collector round: muted text in direct sunlight (AAA)'],
-  ['ink', 'surface', 7, 'Collector round: stall numbers in direct sunlight (AAA)'],
+  ['ink-2', 'surface', 7, 'Rider screen: muted text in direct sunlight (AAA)'],
+  ['ink', 'surface', 7, 'Rider screen: days to own and figures in direct sunlight (AAA)'],
 ];
 
 const rows = [];

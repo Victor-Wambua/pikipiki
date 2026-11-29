@@ -102,7 +102,7 @@ for (const [name, prof] of Object.entries(PROFILES)) {
   await observe(page);
   const t0 = Date.now();
   await page.goto(URL_BASE + '/', { waitUntil: 'commit' });
-  await page.getByRole('heading', { name: 'Pay a market stall fee, or check a receipt' }).waitFor();
+  await page.getByRole('heading', { name: 'Pikipiki: pay for a bike a little at a time' }).waitFor();
   const landingPainted = Date.now() - t0;
   const landingTransfer = await page.evaluate(() =>
     performance.getEntriesByType('resource').reduce((s, r) => s + (r.encodedBodySize || 0), 0),
@@ -114,7 +114,7 @@ for (const [name, prof] of Object.entries(PROFILES)) {
   // The engine loads when a screen needs data.
   const tEngine = Date.now();
   await page.evaluate(() => {
-    window.location.hash = '#/pay';
+    window.location.hash = '#/signin';
   });
   await page.waitForFunction(
     () => performance.getEntriesByName('pik:data-ready').length > 0,
@@ -130,22 +130,19 @@ for (const [name, prof] of Object.entries(PROFILES)) {
   const transfer = await page.evaluate(() =>
     performance.getEntriesByType('resource').reduce((s, r) => s + (r.encodedBodySize || 0), 0),
   );
-  await page.evaluate(() => {
-    window.location.hash = '#/signin';
-  });
   const tSign = Date.now();
-  await page.getByLabel('Username').fill('zawadi');
+  await page.getByLabel('Username').fill('mercy');
   await page.getByLabel('PIN').fill('246810');
   await page.getByRole('button', { name: 'Sign in' }).click();
-  await page.getByTestId('expected').waitFor({ timeout: 120000 });
+  await page.getByTestId('par').waitFor({ timeout: 120000 });
   const signInToDashboard = Date.now() - tSign;
   // navigate between screens: how long a tap takes to show the next screen
   const nav = [];
   for (const [name, heading] of [
-    ['Banking', 'Cash banking'],
-    ['To decide', 'Items for a person to decide'],
-    ['Set-up', 'Set-up'],
-    ['Dashboard', 'Expected against collected'],
+    ['Contracts', 'Contracts'],
+    ['Requests', 'Requests'],
+    ['Cases', 'Default cases'],
+    ['Portfolio', 'Portfolio'],
   ]) {
     const t = Date.now();
     await page.getByRole('link', { name, exact: true }).first().click();
