@@ -22,6 +22,9 @@ test('the landing page paints without the database engine, and sign-in loads it 
   ).toBeVisible();
   const early = await page.evaluate(() => performance.getEntriesByName('pik:wasm-ready').length);
   expect(early).toBe(0);
+  await page.getByRole('button', { name: 'See the guided path' }).click();
+  await expect(page.getByRole('heading', { name: 'Try this' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Reset demo' })).toBeVisible();
   expect(errors).toEqual([]);
 });
 

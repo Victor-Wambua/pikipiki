@@ -120,7 +120,7 @@ export async function recordsPage(): Promise<RenderResult> {
             clock.el,
           )
         : null,
-      runDay ? h('section', { class: 'stack-s narrow' }, h('h2', null, R.days), runDay.el) : null,
+      runDay ? h('section', { class: 'stack-s narrow' }, h('h2', null, R.runDay), runDay.el) : null,
       h(
         'section',
         { class: 'stack-s' },

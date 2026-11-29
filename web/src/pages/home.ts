@@ -18,7 +18,21 @@ export function homePage(): HTMLElement {
         'div',
         { class: 'cluster' },
         h('a', { class: 'btn btn--primary', href: '#/signin' }, H.signIn),
-        h('a', { class: 'btn', href: '#/signin' }, H.seeGuide),
+        h(
+          'button',
+          {
+            type: 'button',
+            class: 'btn',
+            onclick: () => {
+              // The guided path lives in the demo bar's Details panel, so open it and show it.
+              const toggle = document.querySelector<HTMLElement>('[aria-controls="demo-details"]');
+              if (toggle?.getAttribute('aria-expanded') !== 'true') toggle?.click();
+              window.scrollTo(0, 0);
+              toggle?.focus();
+            },
+          },
+          H.seeGuide,
+        ),
       ),
     ),
     h(
