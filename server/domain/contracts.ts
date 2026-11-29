@@ -343,6 +343,21 @@ export function currentBike(db: Db, contractId: number): BikeRef {
   return { bikeId: b.bike_id, modelName: b.name, plate: b.plate };
 }
 
+/** The live contract (active or defaulted) that holds this bike now, if any. */
+export const liveContractOfBike = (
+  db: Db,
+  bikeId: number,
+  exceptContractId = 0,
+): string | undefined =>
+  get<{ code: string }>(
+    db,
+    `SELECT c.code FROM contract_bikes cb JOIN contracts c ON c.id = cb.contract_id
+      WHERE cb.bike_id = ? AND c.id <> ? AND c.status IN ('active','defaulted')
+        AND cb.id = (SELECT MAX(id) FROM contract_bikes WHERE contract_id = c.id)`,
+    bikeId,
+    exceptContractId,
+  )?.code;
+
 export const bikeLabel = (b: BikeRef): string =>
   b.plate ? `${b.modelName} (${b.plate})` : `${b.modelName} (plate not yet registered)`;
 
@@ -441,16 +456,10 @@ export async function quoteContract(ctx: Ctx, input: QuoteInput): Promise<Quote>
     input.bikeId,
   );
   if (!bike || bike.active !== 1) throw notFound('Choose a bike from the list.');
-  const taken = get<{ code: string }>(
-    ctx.db,
-    `SELECT c.code FROM contract_bikes cb JOIN contracts c ON c.id = cb.contract_id
-      WHERE cb.bike_id = ? AND c.status IN ('active','defaulted')
-        AND cb.id = (SELECT MAX(id) FROM contract_bikes WHERE contract_id = c.id)`,
-    bike.id,
-  );
+  const taken = liveContractOfBike(ctx.db, bike.id);
   if (taken)
     throw conflict(
-      `That bike is already on contract ${taken.code}. One bike can be on one live contract only.`,
+      `That bike is already on contract ${taken}. One bike can be on one live contract only.`,
       'bike_taken',
     );
   const tpl = get<{
@@ -575,6 +584,12 @@ export async function createContract(
     );
 
   return tx(ctx.db, () => {
+    const taken = liveContractOfBike(ctx.db, quote.bikeId);
+    if (taken)
+      throw conflict(
+        `That bike was just put on contract ${taken}. Nothing was agreed.`,
+        'bike_taken',
+      );
     const recent = get<{ code: string }>(
       ctx.db,
       `SELECT code FROM contracts WHERE rider_id = ? AND model_id = (SELECT model_id FROM bikes WHERE id = ?)
@@ -757,15 +772,8 @@ export function swapBike(ctx: Ctx, contractId: number, newBikeId: number, reason
     const current = currentBike(ctx.db, contractId);
     if (current.bikeId === newBikeId)
       throw conflict('That bike is already on this contract.', 'same_bike');
-    const taken = get<{ code: string }>(
-      ctx.db,
-      `SELECT c2.code FROM contract_bikes cb JOIN contracts c2 ON c2.id = cb.contract_id
-        WHERE cb.bike_id = ? AND c2.id <> ? AND c2.status IN ('active','defaulted')
-          AND cb.id = (SELECT MAX(id) FROM contract_bikes WHERE contract_id = c2.id)`,
-      newBikeId,
-      contractId,
-    );
-    if (taken) throw conflict(`That bike is already on contract ${taken.code}.`, 'bike_taken');
+    const taken = liveContractOfBike(ctx.db, newBikeId, contractId);
+    if (taken) throw conflict(`That bike is already on contract ${taken}.`, 'bike_taken');
     const version =
       (get<{ n: number }>(
         ctx.db,
