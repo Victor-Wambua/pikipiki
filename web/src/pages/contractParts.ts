@@ -9,7 +9,7 @@ import { S } from '../strings.ts';
 const C = S.contract;
 
 /** The one thing a rider came for: how many days until the bike is theirs, from the schedule and nothing else. */
-export function hero(d: ContractDetail, staff: boolean): HTMLElement {
+export function hero(d: ContractDetail, staff: boolean, onPay?: () => void): HTMLElement {
   const owned = d.contract.status === 'completed';
   const t = d.totals;
   const behind = d.daysLate > 0;
@@ -37,6 +37,7 @@ export function hero(d: ContractDetail, staff: boolean): HTMLElement {
             h('strong', { class: 'nowrap' }, formatDateLong(d.progress.expectedFinish)),
           )
         : null,
+      onPay && !owned ? button(S.pay.payNow, { kind: 'primary', onclick: onPay }) : null,
     ),
     h(
       'dl',
@@ -45,7 +46,11 @@ export function hero(d: ContractDetail, staff: boolean): HTMLElement {
         'div',
         null,
         h('dt', null, C.balance),
-        h('dd', { 'data-testid': 'balance' }, formatKes(t.outstandingKes)),
+        h(
+          'dd',
+          { 'data-testid': 'balance' },
+          h('span', { class: 'nowrap' }, formatKes(t.outstandingKes)),
+        ),
       ),
       h(
         'div',
@@ -54,7 +59,11 @@ export function hero(d: ContractDetail, staff: boolean): HTMLElement {
         h(
           'dd',
           { 'data-testid': 'due-now' },
-          owned ? '—' : d.upToDateKes > 0 ? formatKes(d.upToDateKes) : C.upToDate,
+          owned
+            ? '—'
+            : d.upToDateKes > 0
+              ? h('span', { class: 'nowrap' }, formatKes(d.upToDateKes))
+              : C.upToDate,
         ),
       ),
       h(
@@ -64,7 +73,13 @@ export function hero(d: ContractDetail, staff: boolean): HTMLElement {
         h(
           'dd',
           null,
-          d.next ? `${formatKes(d.next.amountKes)}, ${formatDate(d.next.date)}` : C.nextNone,
+          d.next
+            ? [
+                h('span', { class: 'nowrap' }, `${formatKes(d.next.amountKes)},`),
+                ' ',
+                h('span', { class: 'nowrap' }, formatDate(d.next.date)),
+              ]
+            : C.nextNone,
         ),
       ),
       h(
@@ -195,13 +210,34 @@ export function dayStrip(d: ContractDetail, today: string, staff: boolean): HTML
   );
 }
 
-export function paymentsTable(d: ContractDetail): HTMLElement {
+const RECENT = 5;
+
+/** The latest few payments in full; the older ones sit behind a control, so a long history does not make a phone page endless. */
+export function paymentsSection(d: ContractDetail): HTMLElement {
+  const recent = d.paymentList.slice(0, RECENT);
+  const older = d.paymentList.slice(RECENT);
+  return h(
+    'div',
+    { class: 'stack-s' },
+    paymentsTable(recent, d.paymentList.length === 0),
+    older.length
+      ? h(
+          'details',
+          { class: 'fold' },
+          h('summary', null, `Earlier payments (${older.length})`),
+          h('div', { class: 'fold-body' }, paymentsTable(older, false)),
+        )
+      : null,
+  );
+}
+
+function paymentsTable(rows: ContractDetail['paymentList'], none: boolean): HTMLElement {
   return dataTable({
     caption: C.payments,
     hideCaption: true,
     wide: true,
-    rows: d.paymentList,
-    empty: empty(C.noPayments),
+    rows,
+    empty: none ? empty(C.noPayments) : h('span'),
     columns: [
       {
         label: C.receipt,

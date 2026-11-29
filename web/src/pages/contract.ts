@@ -39,7 +39,7 @@ import {
   moneyWent,
   offDaySummary,
   papersTable,
-  paymentsTable,
+  paymentsSection,
   pendingNote,
   requestsList,
   versionsBlock,
@@ -160,7 +160,22 @@ export async function contractPage(id: number): Promise<RenderResult> {
   };
 
   function draw(): void {
-    replace(heroSlot, hero(d, staff));
+    const canPay = live() && can(role, 'pay.start') && d.totals.outstandingKes > 0;
+    replace(
+      heroSlot,
+      hero(
+        d,
+        staff,
+        canPay && !staff
+          ? () => {
+              document.getElementById('pay-h')?.scrollIntoView({ block: 'start' });
+              (
+                document.querySelector('.pay-panel input[name=amount]') as HTMLElement | null
+              )?.focus({ preventScroll: true });
+            }
+          : undefined,
+      ),
+    );
     const sections: Child[] = [];
     sections.push(pendingNote(d));
     if (d.contract.status === 'completed') {
@@ -208,7 +223,7 @@ export async function contractPage(id: number): Promise<RenderResult> {
         'section',
         { class: 'stack-s' },
         sectionTitle(C.payments, linkButton(C.statement, `#/contracts/${d.contract.id}/statement`)),
-        paymentsTable(d),
+        paymentsSection(d),
       ),
     );
     sections.push(

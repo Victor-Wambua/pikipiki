@@ -312,6 +312,7 @@ export const S = {
       late_success: 'Approves too late (after the deadline)',
       callback_then_query_disagree: 'Success message that M-Pesa does not confirm',
     } as Record<string, string>,
+    payNow: 'Pay now',
     send: 'Send the prompt',
     sending: 'Sending the prompt…',
     confirming: 'Confirming with M-Pesa',
@@ -565,7 +566,7 @@ export const S = {
     deskCashHint: (n: number) => `${n} receipts. Check them against the bank.`,
     exceptions: 'Waiting for a person',
     exceptionsHint: (ex: number, req: number, cases: number) =>
-      `${ex} to decide, ${req} requests, ${cases} default cases.`,
+      `${ex} to decide, ${req} ${req === 1 ? 'request' : 'requests'}, ${cases} default ${cases === 1 ? 'case' : 'cases'}.`,
     waitingSecond: (n: number) => `${n} waiting for a second person.`,
     buckets: 'Portfolio at risk by days late',
     bucketCaption: 'Portfolio at risk by days late',

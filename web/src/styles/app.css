@@ -241,6 +241,7 @@ main:focus {
 }
 .section-title {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--s3);
@@ -449,7 +450,6 @@ fieldset {
 }
 .status {
   font-weight: 700;
-  white-space: nowrap;
 }
 .status::before {
   content: '';
@@ -628,6 +628,16 @@ tr.is-total td {
   grid-template-columns: minmax(0, 40%) minmax(0, 1fr);
   gap: var(--s1) var(--s4);
   margin: 0;
+}
+/* A narrow screen or a large text size stacks each label over its figure, so a figure never has to break. */
+@media (max-width: 30rem) {
+  .kv {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .kv dd {
+    padding-bottom: var(--s2);
+  }
 }
 .kv dt {
   color: var(--ink-2);
@@ -1208,8 +1218,12 @@ th a {
   margin: 0;
   border-top: var(--rule-w) solid var(--rule);
 }
+.hero > * {
+  min-width: 0;
+}
 .hero-side > div {
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
   gap: var(--s3);
@@ -1384,4 +1398,9 @@ th a {
   border-top: 1px solid var(--ink);
   padding-top: var(--s2);
   max-width: none;
+}
+
+/* One-handed, in sunlight: the main action on a phone is 48 px tall. */
+.btn--block {
+  min-height: 3rem;
 }
