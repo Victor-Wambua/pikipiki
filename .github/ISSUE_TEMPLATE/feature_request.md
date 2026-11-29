@@ -1,6 +1,6 @@
 ---
 name: Feature request
-about: Suggest something Lipa Mdogo could do
+about: Suggest something Pikipiki could do
 labels: enhancement
 ---
 

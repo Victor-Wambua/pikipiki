@@ -102,7 +102,9 @@ for (const [name, prof] of Object.entries(PROFILES)) {
   await observe(page);
   const t0 = Date.now();
   await page.goto(URL_BASE + '/', { waitUntil: 'commit' });
-  await page.getByRole('heading', { name: 'Pikipiki: pay for a bike a little at a time' }).waitFor();
+  await page
+    .getByRole('heading', { name: 'Pikipiki: pay for a bike a little at a time' })
+    .waitFor();
   const landingPainted = Date.now() - t0;
   const landingTransfer = await page.evaluate(() =>
     performance.getEntriesByType('resource').reduce((s, r) => s + (r.encodedBodySize || 0), 0),

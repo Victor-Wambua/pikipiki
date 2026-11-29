@@ -24,8 +24,14 @@ for (const size of [192, 512]) {
 }
 
 const strip = [
-  ['paid', 'Paid'], ['paid', 'Paid'], ['paid', 'Paid'], ['off', 'Off day'], ['off', 'Off day'],
-  ['due', 'Due today'], ['next', 'To pay'], ['next', 'To pay'],
+  ['paid', 'Paid'],
+  ['paid', 'Paid'],
+  ['paid', 'Paid'],
+  ['off', 'Off day'],
+  ['off', 'Off day'],
+  ['due', 'Due today'],
+  ['next', 'To pay'],
+  ['next', 'To pay'],
 ]
   .map(
     ([k, label]) =>
