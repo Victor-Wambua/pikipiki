@@ -4,10 +4,8 @@ import { readFileSync } from 'node:fs';
 import { createApp } from '../server/app.ts';
 import { DEFAULT_CONFIG } from '../server/config.ts';
 import { openNodeDb } from '../server/db/nodeSqlite.ts';
-import { deriveKeys } from '../server/domain/keys.ts';
 
-const config = { ...DEFAULT_CONFIG, secret: crypto.randomUUID() };
-const app = createApp({ db: openNodeDb(), config, keys: await deriveKeys(config) });
+const app = createApp({ db: openNodeDb(), config: { ...DEFAULT_CONFIG, phoneHashKey: 'x' } });
 const res = await app.request('http://pikipiki.test/api/health', {
   headers: { host: 'pikipiki.test' },
 });

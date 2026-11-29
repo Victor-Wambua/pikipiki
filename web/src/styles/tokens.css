@@ -1,8 +1,8 @@
 /*
  * Design tokens: the only place colours, type, spacing and radii are defined.
- * Light is "receipt-book paper": a warm cream page, near-black ink, one accent (stamp blue). Dark is its own
- * palette (warm black, cream ink, a lighter blue), not an inversion. Contrast for every
- * text and UI pairing is computed by scripts/contrast.mjs and recorded in docs/ACCEPTANCE.md.
+ * Light is "road and log-book": a cool chalk page, asphalt ink, one accent (safety orange, the colour of a
+ * boda-boda rider's vest). Dark is its own palette (asphalt, chalk ink, a lighter orange), not an inversion.
+ * Contrast for every text and UI pairing is computed by scripts/contrast.mjs and recorded in docs/ACCEPTANCE.md.
  */
 :root {
   color-scheme: light dark;
@@ -32,43 +32,43 @@
   --rule-w: 1px;
   --focus-w: 3px;
 
-  --bg: #f6f2e9;
-  --surface: #fffdf8;
-  --surface-2: #ebe5d6;
-  --ink: #1a1814;
-  --ink-2: #4a443a;
-  --rule: #d3cab6;
-  --rule-strong: #7a705e;
-  --accent: #17407f;
-  --accent-hover: #0f2f61;
+  --bg: #eef0ec;
+  --surface: #fbfcfa;
+  --surface-2: #e1e5de;
+  --ink: #151a18;
+  --ink-2: #414a45;
+  --rule: #c5cbc1;
+  --rule-strong: #6b746d;
+  --accent: #a8340a;
+  --accent-hover: #862806;
   --on-accent: #ffffff;
-  --ok: #14602f;
-  --ok-bg: #e1efdc;
-  --warn: #7a4a00;
-  --warn-bg: #f6e8c4;
-  --bad: #9c1f24;
-  --bad-bg: #f7e0dc;
+  --ok: #175c2e;
+  --ok-bg: #dcecd9;
+  --warn: #704400;
+  --warn-bg: #f3e4bd;
+  --bad: #9b1c1c;
+  --bad-bg: #f5dcd8;
   --info: #1d4a86;
-  --info-bg: #e2eaf6;
+  --info-bg: #dde7f4;
   --focus: #0b57d0;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --bg: #14120e;
-    --surface: #1d1a15;
-    --surface-2: #2a261f;
-    --ink: #f1ebdd;
-    --ink-2: #c3baa6;
-    --rule: #3a352b;
-    --rule-strong: #8d8370;
-    --accent: #9db9ff;
-    --accent-hover: #c0d1ff;
-    --on-accent: #0a1633;
+    --bg: #0f1311;
+    --surface: #171c1a;
+    --surface-2: #242a27;
+    --ink: #eceee9;
+    --ink-2: #b9c0b9;
+    --rule: #333b37;
+    --rule-strong: #808a82;
+    --accent: #ff9b5e;
+    --accent-hover: #ffb787;
+    --on-accent: #1c0b02;
     --ok: #8bd6a0;
-    --ok-bg: #17301f;
+    --ok-bg: #163020;
     --warn: #eac36a;
-    --warn-bg: #35280a;
+    --warn-bg: #33270a;
     --bad: #ff9d96;
     --bad-bg: #3b1a18;
     --info: #a8c6f5;
@@ -78,20 +78,20 @@
 }
 
 :root[data-theme='dark'] {
-  --bg: #14120e;
-  --surface: #1d1a15;
-  --surface-2: #2a261f;
-  --ink: #f1ebdd;
-  --ink-2: #c3baa6;
-  --rule: #3a352b;
-  --rule-strong: #8d8370;
-  --accent: #9db9ff;
-  --accent-hover: #c0d1ff;
-  --on-accent: #0a1633;
+  --bg: #0f1311;
+  --surface: #171c1a;
+  --surface-2: #242a27;
+  --ink: #eceee9;
+  --ink-2: #b9c0b9;
+  --rule: #333b37;
+  --rule-strong: #808a82;
+  --accent: #ff9b5e;
+  --accent-hover: #ffb787;
+  --on-accent: #1c0b02;
   --ok: #8bd6a0;
-  --ok-bg: #17301f;
+  --ok-bg: #163020;
   --warn: #eac36a;
-  --warn-bg: #35280a;
+  --warn-bg: #33270a;
   --bad: #ff9d96;
   --bad-bg: #3b1a18;
   --info: #a8c6f5;

@@ -22,12 +22,12 @@ rider pays a deposit, then a small amount most days, until the bike is theirs. W
 
 ## 2. Users and context
 
-| Who                                                   | Device and context                                                                | Needs                                                                                              |
-| ----------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| **Rider** (English and Kiswahili)                     | Cheap Android phone in sunlight, one hand, data bundles, pays small amounts daily | How many days until the bike is mine, pay by prompt, a receipt, report a garage week               |
-| **Collections agent** (works for the financier)       | Phone on a motorbike or at the stage; patchy data                                 | Who to call today, last contact, promises, approve off-days, take a deposit at the desk            |
-| **Financier manager or SACCO treasurer**              | Phone and laptop                                                                  | Portfolio in buckets, collection rate, yield, papers expiring, decisions that need a second person |
-| **Credit committee member or auditor** (read only)    | Laptop                                                                            | The same figures and the record, without the power to change anything                              |
+| Who                                                | Device and context                                                                | Needs                                                                                              |
+| -------------------------------------------------- | --------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| **Rider** (English and Kiswahili)                  | Cheap Android phone in sunlight, one hand, data bundles, pays small amounts daily | How many days until the bike is mine, pay by prompt, a receipt, report a garage week               |
+| **Collections agent** (works for the financier)    | Phone on a motorbike or at the stage; patchy data                                 | Who to call today, last contact, promises, approve off-days, take a deposit at the desk            |
+| **Financier manager or SACCO treasurer**           | Phone and laptop                                                                  | Portfolio in buckets, collection rate, yield, papers expiring, decisions that need a second person |
+| **Credit committee member or auditor** (read only) | Laptop                                                                            | The same figures and the record, without the power to change anything                              |
 
 Situation of use: a counter (agree a contract with the rider present), the roadside (a rider pays a day's amount),
 the agent's call list on Monday, the manager's portfolio view. Power cuts, shared phones and lost data are normal,
@@ -139,18 +139,18 @@ per visitor in the browser with a **Reset demo** control.
 
 ## 6. Assumptions and risks (all unvalidated)
 
-| #   | Assumption                                                                                         | How I would validate it                                              |
-| --- | -------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| A1  | Riders prefer to see "days to own" rather than a money balance                                     | Show both to ten riders; ask which they check first                  |
-| A2  | A flat shilling finance charge is easier to accept than a percentage                               | Ask riders and agents to rank three disclosure formats               |
-| A3  | A garage week is the most common reason for a dispute about days                                   | Sit with two agents for a week; log every dispute                    |
-| A4  | A rest day and a monthly off-day allowance matches how riders really work                          | Ask fifty riders how many days a month they do not ride              |
-| A5  | Agents will record a cash payment in the app rather than keep a notebook                           | Watch a week of collections with both                                |
-| A6  | A typed phone number is enough proof of agreement for the financier's purposes                     | Ask a lawyer; likely not enough in a dispute                         |
-| A7  | The flat per-day late fee with a small monthly cap is seen as fairer than an improvised one        | Ask riders and agents to compare                                     |
-| R1  | Risk: an agent records cash that was never received (insider misuse)                               | Desk cash is listed for the manager; reconcile against the bank      |
-| R2  | Risk: a lease contract becomes a debt trap                                                         | Caps are mandatory; every default step needs two people             |
-| R3  | Risk: the app is read as legal advice on whether the contract is a loan                            | Say plainly that it is not                                           |
+| #   | Assumption                                                                                  | How I would validate it                                         |
+| --- | ------------------------------------------------------------------------------------------- | --------------------------------------------------------------- |
+| A1  | Riders prefer to see "days to own" rather than a money balance                              | Show both to ten riders; ask which they check first             |
+| A2  | A flat shilling finance charge is easier to accept than a percentage                        | Ask riders and agents to rank three disclosure formats          |
+| A3  | A garage week is the most common reason for a dispute about days                            | Sit with two agents for a week; log every dispute               |
+| A4  | A rest day and a monthly off-day allowance matches how riders really work                   | Ask fifty riders how many days a month they do not ride         |
+| A5  | Agents will record a cash payment in the app rather than keep a notebook                    | Watch a week of collections with both                           |
+| A6  | A typed phone number is enough proof of agreement for the financier's purposes              | Ask a lawyer; likely not enough in a dispute                    |
+| A7  | The flat per-day late fee with a small monthly cap is seen as fairer than an improvised one | Ask riders and agents to compare                                |
+| R1  | Risk: an agent records cash that was never received (insider misuse)                        | Desk cash is listed for the manager; reconcile against the bank |
+| R2  | Risk: a lease contract becomes a debt trap                                                  | Caps are mandatory; every default step needs two people         |
+| R3  | Risk: the app is read as legal advice on whether the contract is a loan                     | Say plainly that it is not                                      |
 
 ## 7. Success measures (hypotheses, not results)
 

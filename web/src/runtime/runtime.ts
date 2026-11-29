@@ -11,7 +11,7 @@ import { DEFAULT_CONFIG, type Config } from '../../../server/config.ts';
 import { get, run } from '../../../server/db/core.ts';
 import { SCHEMA_VERSION } from '../../../server/db/schema.ts';
 import { openSqlJsDb, type SqlJsDb } from '../../../server/db/sqljs.ts';
-import { deriveKeys } from '../../../server/domain/keys.ts';
+import { createDemoClock } from '../../../server/domain/clock.ts';
 import { createHttpGateway } from '../../../server/gateway/client.ts';
 import { createSimulator, type SimulatorState } from '../../../server/gateway/simulator.ts';
 import type { Gateways } from '../../../server/domain/payRequests.ts';
@@ -48,43 +48,43 @@ export async function startDemo(): Promise<Demo> {
   const reuse = !!stored && stored.schema === SCHEMA_VERSION;
   let db: SqlJsDb;
   let seededOn = nairobiDate(Date.now());
-  let secret: string;
+  let phoneKey: string;
   try {
     if (!reuse || !stored) throw new Error('seed');
     db = openSqlJsDb(SQL, stored.bytes);
     seededOn = stored.seededOn;
-    secret =
-      get<{ value: string }>(db, `SELECT value FROM settings WHERE key = 'demo_secret'`)?.value ??
-      '';
-    if (!secret) throw new Error('seed');
+    phoneKey =
+      get<{ value: string }>(db, `SELECT value FROM settings WHERE key = 'phone_hash_key'`)
+        ?.value ?? '';
+    if (!phoneKey) throw new Error('seed');
   } catch {
     db = openSqlJsDb(SQL);
-    // A fresh random secret for this browser's demo. A real deployment keeps its secret in the host's secrets.
-    secret = randomHex(24);
+    // A fresh random key for this browser's demo. A real deployment keeps its key in the host's secrets.
+    phoneKey = randomHex(24);
     const now = Date.now();
     await seedDemo(db, {
       now,
-      config: { ...DEFAULT_CONFIG, secret },
+      config: { ...DEFAULT_CONFIG, phoneHashKey: phoneKey },
       pinHash: DEMO_PIN_HASH,
       yieldToMain: () => new Promise((resolve) => setTimeout(resolve, 0)),
     });
     seededOn = nairobiDate(now);
-    run(db, `INSERT INTO settings (key, value) VALUES ('demo_secret', ?)`, secret);
+    run(db, `INSERT INTO settings (key, value) VALUES ('phone_hash_key', ?)`, phoneKey);
   }
 
   performance.mark('pik:data-ready');
   const config: Config = {
     ...DEFAULT_CONFIG,
-    secret,
+    phoneHashKey: phoneKey,
     idleTimeoutMs: 20 * 60_000,
     allowScenarios: true,
     demo: true,
   };
-  const keys = await deriveKeys(config);
+  const clock = createDemoClock(db, Date.now);
 
   // The in-browser simulator keeps its payments in localStorage so a reload mid-payment can resume.
   const sim = createSimulator({
-    now: Date.now,
+    now: clock.now,
     ...(loadSimState() ? { state: loadSimState() as SimulatorState } : {}),
     onChange: (state) => {
       try {
@@ -99,7 +99,14 @@ export async function startDemo(): Promise<Demo> {
     gateway: createHttpGateway({ baseUrl: GATEWAY_URL, key: GATEWAY_KEY }),
     sandbox: createHttpGateway({ baseUrl: SANDBOX_URL, key: GATEWAY_KEY }),
   };
-  const app = createApp({ db, config, keys, now: Date.now, gateways });
+  const app = createApp({
+    db,
+    config,
+    now: clock.now,
+    sessionNow: Date.now,
+    gateways,
+    demoClock: clock,
+  });
   const jar = new CookieJar(Date.now, SESSION_KEY);
 
   let saved = true;
@@ -150,9 +157,6 @@ export async function startDemo(): Promise<Demo> {
       await clearSnapshot();
       try {
         localStorage.removeItem(SIM_KEY);
-        for (const k of Object.keys(localStorage))
-          if (k.startsWith('pikipiki-outbox') || k.startsWith('pikipiki-hold'))
-            localStorage.removeItem(k);
         sessionStorage.clear();
       } catch {
         /* ignore */

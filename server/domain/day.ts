@@ -1,5 +1,10 @@
 import { ACCOUNTS } from '../../shared/accounts.ts';
-import { PAPER_KINDS, PAPER_LABEL, REMINDER_DAYS, paperStatus } from '../../shared/compliance.ts';
+import {
+  PAPER_LABEL,
+  REMINDER_DAYS,
+  paperStatus,
+  type PaperKind,
+} from '../../shared/compliance.ts';
 import { assessmentDate, feeFor, isMissed } from '../../shared/lateFee.ts';
 import { DEFAULT_REMINDER, renderReminder, type ReminderKind } from '../../shared/reminders.ts';
 import { daysLate } from '../../shared/risk.ts';
@@ -176,7 +181,7 @@ export function runDay(ctx: Ctx): DayResult {
 }
 
 interface PaperRow {
-  kind: (typeof PAPER_KINDS)[number];
+  kind: PaperKind;
   expires_on: string;
 }
 

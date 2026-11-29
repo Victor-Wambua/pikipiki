@@ -3,13 +3,14 @@ import type { Role } from '../../../shared/permissions.ts';
 import { can, type Permission } from '../../../shared/permissions.ts';
 
 export interface Me {
-  user: { id: number | null; name: string; role: Role };
+  user: { id: number | null; name: string; role: Role; riderId: number | null };
   csrf: string;
   today: string;
   demo: boolean;
+  /** Days the demo clock is ahead of the real date. 0 when it has not been moved. */
+  demoOffsetDays: number;
   allowScenarios: boolean;
   idleTimeoutMs: number;
-  markets: { id: number; code: string; name: string }[];
 }
 
 let me: Me | null = null;
