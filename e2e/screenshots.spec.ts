@@ -101,7 +101,7 @@ test('screenshots of every view, light and dark, at the matrix widths', async ({
   await page.goto('/#/records');
   await page.getByLabel('Days to move forward').fill('45');
   await page.getByRole('button', { name: 'Move forward' }).click();
-  await expect(page.getByText(/The demo date is now/)).toBeVisible();
+  await expect(page.locator('.toast', { hasText: /The demo date is now/ })).toBeVisible();
   await shoot(page, 'state-demo-clock', [390, 1440]);
   await page.goto('/#/receipt/1');
   await expect(page.locator('#page-title')).toBeVisible();

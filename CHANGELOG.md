@@ -22,5 +22,5 @@ First release: a working demo and the server code behind it.
 - A default process with four stages where every step is proposed by one person and approved by a different manager, and the decision by a second manager. No tracking, no immobiliser, no repossession.
 - A portfolio screen: collected today, week and month, collection against schedule, portfolio at risk, yield, riders at risk, off-days used, papers, desk cash, what waits for a person; a weekly summary.
 - Four roles (rider, agent, manager, auditor) enforced on the server, an audit log, a double-entry journal with append-only triggers and a books check.
-- A labelled demo clock and a Reset demo control; the demo runs the real server code and SQLite (WebAssembly) in the browser, installable and usable offline, with an update bar. The database engine loads after sign-in, so the first screen is about 43 KB.
+- A labelled demo clock and a Reset demo control; the demo runs the real server code and SQLite (WebAssembly) in the browser, installable and usable offline, with an update bar. The database engine loads after sign-in, so the first screen is about 44 KB.
 - Light and dark themes, print styles, forced-colours support.

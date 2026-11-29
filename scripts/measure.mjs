@@ -118,6 +118,8 @@ for (const [name, prof] of Object.entries(PROFILES)) {
   await page.evaluate(() => {
     window.location.hash = '#/signin';
   });
+  // Focusing the sign-in form starts the engine download, as a person's first tap would.
+  await page.getByLabel('Username').focus();
   await page.waitForFunction(
     () => performance.getEntriesByName('pik:data-ready').length > 0,
     null,

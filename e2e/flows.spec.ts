@@ -114,14 +114,14 @@ test('off-days: the rider reports a garage week, an agent approves it, the end d
   await dialog.getByLabel('Reason').selectOption('garage');
   await expect(dialog.getByText(/paying days? would move/)).toBeVisible();
   await dialog.getByRole('button', { name: 'Send' }).click();
-  await expect(page.getByText(/Sent\. An agent will decide it/)).toBeVisible();
+  await expect(page.locator('.toast', { hasText: /Sent\. An agent will decide it/ })).toBeVisible();
   await signOut(page);
   await signInAs(page, 'wanjiru');
   await page.getByRole('link', { name: 'Requests' }).first().click();
   await page.getByRole('button', { name: 'Approve', exact: true }).first().click();
   await page.getByRole('dialog').getByLabel('Note').fill('Garage receipt seen');
   await page.getByRole('dialog').getByRole('button', { name: 'Approve', exact: true }).click();
-  await expect(page.getByText('Decision recorded.')).toBeVisible();
+  await expect(page.locator('.toast', { hasText: 'Decision recorded.' })).toBeVisible();
   await signOut(page);
   await signInAs(page, 'juma');
   const endAfter = await page.locator('.hero-date strong').innerText();
@@ -139,7 +139,7 @@ test('demo clock: skipping ahead shows arrears, and late fees stop at their cap'
   await page.getByRole('link', { name: 'Records' }).first().click();
   await page.getByLabel('Days to move forward').fill('60');
   await page.getByRole('button', { name: 'Move forward' }).click();
-  await expect(page.getByText(/The demo date is now/)).toBeVisible();
+  await expect(page.locator('.toast', { hasText: /The demo date is now/ })).toBeVisible();
   await expect(page.locator('.clock-note')).toContainText('days ahead of the real date');
   await expect(page.getByText(/All \d+ checks pass/)).toBeVisible();
   await page.goto('/#/contracts');
@@ -185,7 +185,7 @@ test('default case: every step needs a second person, and the decision waits for
   await page.getByRole('button', { name: 'Open a default case' }).click();
   await dialog().getByLabel('Note').fill('Thirty-four days behind, no answer');
   await dialog().getByRole('button', { name: 'Open a default case' }).click();
-  await expect(page.getByText('The case was opened.')).toBeVisible();
+  await expect(page.locator('.toast', { hasText: 'The case was opened.' })).toBeVisible();
   await page.goto('/#/cases');
   await propose('Propose the next step', 'Reminder sent');
   await expect(card().getByText('Only a manager can approve a step.')).toBeVisible();

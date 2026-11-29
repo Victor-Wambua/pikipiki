@@ -1,0 +1,71 @@
+{
+  "measuredAt": "2026-11-29T21:40:38.006Z",
+  "viewport": "390x844 @2x, mobile emulation",
+  "bundle": {
+    "shellJsGzip": 37650,
+    "engineJsGzip": 65695,
+    "shellJsRaw": 328577,
+    "cssGzip": 5571,
+    "wasmGzip": 337237,
+    "htmlGzip": 799,
+    "landingFirstLoadGzip": 44564,
+    "afterEngineGzip": 447496
+  },
+  "results": {
+    "unthrottled": {
+      "landingPaintedMs": 61,
+      "landingTransferBytes": 43659,
+      "landingVitals": {
+        "lcp": 0,
+        "cls": 0
+      },
+      "engineReadyAfterNavigationMs": 2148,
+      "signInToDashboardMs": 250,
+      "screenChangeMs": [
+        67,
+        83,
+        114,
+        123
+      ],
+      "vitals": {
+        "lcp": 92,
+        "cls": 0,
+        "inp": 40
+      },
+      "marks": {
+        "pik:start": 74,
+        "pik:wasm-ready": 100,
+        "pik:data-ready": 2205
+      },
+      "transferBytesAfterEngine": 447029
+    },
+    "cpu4x-slow4g": {
+      "landingPaintedMs": 1020,
+      "landingTransferBytes": 43659,
+      "landingVitals": {
+        "lcp": 628,
+        "cls": 0
+      },
+      "engineReadyAfterNavigationMs": 8283,
+      "signInToDashboardMs": 390,
+      "screenChangeMs": [
+        147,
+        130,
+        132,
+        156
+      ],
+      "vitals": {
+        "lcp": 628,
+        "cls": 0,
+        "inp": 80
+      },
+      "marks": {
+        "pik:start": 1061,
+        "pik:wasm-ready": 1100,
+        "pik:data-ready": 9295
+      },
+      "transferBytesAfterEngine": 943735
+    },
+    "offlineReloadWithSessionMs": 198
+  }
+}

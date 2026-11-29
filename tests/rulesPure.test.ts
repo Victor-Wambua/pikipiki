@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import fc from 'fast-check';
+import { buildAgreement } from '../shared/agreement.ts';
+import { buildSchedule } from '../shared/schedule.ts';
 import { paperStatus, EXPIRING_DAYS } from '../shared/compliance.ts';
 import { approverAllowed, nextStage, noticeText, STAGES } from '../shared/defaults.ts';
 import { formatKes, parseKes, roundDiv } from '../shared/money.ts';
@@ -172,5 +174,52 @@ describe('permissions', () => {
       'reschedule.request',
       'rider.self',
     ]);
+  });
+});
+
+describe('the agreement text', () => {
+  const terms = {
+    cashPriceKes: 50_000,
+    depositPercent: 10,
+    financeChargeKes: 1_000,
+    payments: 7,
+    cadence: 'weekly' as const,
+    restWeekday: null,
+    agreementDate: '2026-11-30',
+  };
+  it('says what a weekly contract with no rest day, no off-days and no late fee says, and names a different last payment', () => {
+    const schedule = buildSchedule(terms);
+    const text = buildAgreement({
+      financier: 'F',
+      riderName: 'R',
+      riderPhoneMasked: '2547****000',
+      bikeModel: 'M',
+      terms,
+      schedule,
+      rule: { flatKes: 0, capMonthKes: 0, capTotalKes: 0, graceDays: 0 },
+      offDaysPerMonth: 0,
+      finalDate: '2027-01-18',
+    }).text;
+    assert.match(text, /one for each week/);
+    assert.match(text, /The last payment is KES/);
+    assert.match(text, /Off-days: none are allowed/);
+    assert.match(text, /There is no late fee/);
+    assert.doesNotMatch(text, /rest day/);
+  });
+  it('words a daily contract with no rest day and a one-day grace period', () => {
+    const t = { ...terms, cadence: 'daily' as const, payments: 10 };
+    const text = buildAgreement({
+      financier: 'F',
+      riderName: 'R',
+      riderPhoneMasked: '2547****000',
+      bikeModel: 'M',
+      terms: t,
+      schedule: buildSchedule(t),
+      rule: { flatKes: 20, capMonthKes: 200, capTotalKes: 500, graceDays: 1 },
+      offDaysPerMonth: 4,
+      finalDate: '2026-12-12',
+    }).text;
+    assert.match(text, /no rest day: a payment falls on every day/);
+    assert.match(text, /within 1 day after/);
   });
 });

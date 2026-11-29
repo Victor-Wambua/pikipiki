@@ -122,8 +122,8 @@ control; the residual risk (an agent records cash that was never received) is in
 ## ADR 11. First load: the database engine is loaded after sign-in
 
 **Decision.** The landing page and the sign-in form need no database, so the engine (the `sql.js` WebAssembly, the server
-code and the seed) is a separate chunk fetched when sign-in begins. Measured: the first load is about 43 KB gzipped
-(under the 300 KB budget); the first screen that needs data brings it to about 436 KB, of which the WebAssembly is 329 KB.
+code and the seed) is a separate chunk fetched when sign-in begins. Measured: the first load is about 44 KB gzipped (43.5 KB measured)
+(under the 300 KB budget); the first screen that needs data brings it to about 437 KB, of which the WebAssembly is 329 KB.
 That second figure is over 300 KB and is recorded as a deviation in `ACCEPTANCE.md`, not hidden.
 
 ## ADR 12. Dependencies
